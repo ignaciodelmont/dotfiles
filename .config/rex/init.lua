@@ -22,4 +22,5 @@ rex.bind("ctrl+b>s", "session.switch")             -- session picker list
 rex.bind("ctrl+b>shift+9", "session.previous")     -- (
 rex.bind("ctrl+b>shift+0", "session.next")         -- )
 rex.bind("ctrl+b>shift+4", "session.rename")       -- $
+rex.bind("ctrl+b>shift+3", "client.tab.rename")    -- # (rename tab)
 rex.bind("ctrl+b>shift+s", "client.sidebar.toggle") -- always-visible list
