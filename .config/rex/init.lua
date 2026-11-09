@@ -24,3 +24,6 @@ rex.bind("ctrl+b>shift+0", "session.next")         -- )
 rex.bind("ctrl+b>shift+4", "session.rename")       -- $
 rex.bind("ctrl+b>shift+3", "client.tab.rename")    -- # (rename tab)
 rex.bind("ctrl+b>shift+s", "client.sidebar.toggle") -- always-visible list
+
+-- rexurrect: restore saved sessions when the Rex server starts
+do local r = rex.exec({ [[/opt/homebrew/bin/rexurrect]], "auto-restore" }, { env = { REXURRECT_STATE_DIR = [[/Users/ignaciodelmont/.local/state/rexurrect]], REXURRECT_CONFIG = [[/Users/ignaciodelmont/.config/rexurrect/config.toml]] } }) if r then io.stderr:write(r.stderr) end end
