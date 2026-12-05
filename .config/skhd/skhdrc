@@ -145,8 +145,9 @@ default,resize_node < cmd - down : aerospace focus --boundaries-action wrap-arou
 default,resize_node < cmd - up : aerospace focus --boundaries-action wrap-around-the-workspace up
 default,resize_node < cmd - right : aerospace focus --boundaries-action wrap-around-the-workspace right
 
-fn - f : aerospace fullscreen
-hyper - f : aerospace fullscreen
+# Fullscreen toggle that remembers a floating window's previous frame
+fn - f : ~/.config/skhd/aerospace_fullscreen.sh
+hyper - f : ~/.config/skhd/aerospace_fullscreen.sh
 
 fn - b : aerospace balance-sizes
 hyper - b : aerospace balance-sizes
