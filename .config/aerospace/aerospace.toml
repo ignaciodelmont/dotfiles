@@ -108,6 +108,10 @@ run= [
   "layout tiling",
 ]
 
+[[on-window-detected]]
+if.app-id = 'com.apple.finder'
+run = ['layout floating']
+
 
 [workspace-to-monitor-force-assignment]
 1 = "^SAMSUNG.*"
