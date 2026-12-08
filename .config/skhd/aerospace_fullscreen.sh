@@ -22,9 +22,9 @@ if [ -z "${wid:-}" ] || [ "${layout:-}" != "floating" ]; then
   exec aerospace fullscreen
 fi
 
-# The focused window of the frontmost app, via Accessibility
-win='tell application "System Events" to tell (first application process whose frontmost is true) to tell (first window whose value of attribute "AXMain" is true)'
-frame() { osascript -e "$win to return (position as list) & (size as list)" 2>/dev/null; }
+# The focused window's frame, "x, y, w, h", via winctl (Accessibility)
+winctl="$HOME/.config/skhd/winctl"
+frame() { "$winctl" frame 2>/dev/null; }
 
 state="$state_dir/$wid"
 cur=$(frame) || cur=""
@@ -35,13 +35,7 @@ if [ -r "$state" ]; then
   if [ "$cur" = "$full" ] && [ -n "$saved" ]; then
     rm -f "$state"
     IFS=', ' read -r x y w h <<<"$saved"
-    # Size, position, then size again: macOS clamps a size that doesn't fit at
-    # the window's current position
-    osascript -e "$win
-      set size to {$w, $h}
-      set position to {$x, $y}
-      set size to {$w, $h}
-    end tell" >/dev/null 2>&1
+    "$winctl" set "$x" "$y" "$w" "$h" >/dev/null 2>&1
     exit 0
   fi
 fi
@@ -53,7 +47,7 @@ full=$cur
 for _ in 1 2 3 4 5 6 7 8 9 10; do
   full=$(frame) || full=$cur
   [ "$full" != "$cur" ] && break
-  /bin/sleep 0.1
+  /bin/sleep 0.05
 done
 
 mkdir -p "$state_dir"

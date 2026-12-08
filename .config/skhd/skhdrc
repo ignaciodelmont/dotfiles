@@ -135,8 +135,12 @@ hyper - n ; resize_node
 
 resize_node < escape ; default
 
-resize_node < up : aerospace resize smart +50
-resize_node < down : aerospace resize smart -50
+# Arrows: taller/shorter, wider/narrower, 50px a press. Floating windows too
+# (through winctl), which AeroSpace's own resize doesn't support
+resize_node < up : ~/.config/skhd/aerospace_resize.sh height +50
+resize_node < down : ~/.config/skhd/aerospace_resize.sh height -50
+resize_node < right : ~/.config/skhd/aerospace_resize.sh width +50
+resize_node < left : ~/.config/skhd/aerospace_resize.sh width -50
 
 # default keybindings
 
@@ -148,6 +152,10 @@ default,resize_node < cmd - right : aerospace focus --boundaries-action wrap-aro
 # Fullscreen toggle that remembers a floating window's previous frame
 fn - f : ~/.config/skhd/aerospace_fullscreen.sh
 hyper - f : ~/.config/skhd/aerospace_fullscreen.sh
+
+# Float the focused window and center it as a square, 60% of the screen height
+fn - c : ~/.config/skhd/aerospace_center.sh 0.6
+hyper - c : ~/.config/skhd/aerospace_center.sh 0.6
 
 fn - b : aerospace balance-sizes
 hyper - b : aerospace balance-sizes

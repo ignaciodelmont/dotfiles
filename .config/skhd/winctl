@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Run winctl (winctl.swift, next to this file), compiling it first when the
+# binary is missing or older than the source. The binary is kept out of the
+# dotfiles, in ~/.cache, so each machine builds its own on first use (a few
+# seconds; needs the Xcode Command Line Tools for swiftc).
+
+src="$HOME/.config/skhd/winctl.swift"
+dir="${XDG_CACHE_HOME:-$HOME/.cache}/winctl"
+bin="$dir/winctl"
+
+if [ ! -x "$bin" ] || [ "$src" -nt "$bin" ]; then
+  mkdir -p "$dir"
+  tmp="$bin.$$"
+  if /usr/bin/swiftc -O -o "$tmp" "$src" 2>"$dir/build.log"; then
+    mv -f "$tmp" "$bin"
+  else
+    rm -f "$tmp"
+    echo "winctl: build failed, see $dir/build.log" >&2
+    exit 1
+  fi
+fi
+
+exec "$bin" "$@"
